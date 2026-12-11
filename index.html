@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アロハ民泊運営</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- チェック柄背景 -->
+    <svg class="bg-pattern" aria-hidden="true">
+      <defs>
+        <pattern id="pencilCheck" width="104" height="104" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#E5B98A" stroke-linecap="round" opacity="0.32">
+            <path d="M20 0 V104" stroke-width="2.5" stroke-opacity="0.7"></path>
+            <path d="M26 0 V104" stroke-width="3" stroke-opacity="0.9"></path>
+            <path d="M32 0 V104" stroke-width="2" stroke-opacity="0.6"></path>
+            <path d="M38 0 V104" stroke-width="3" stroke-opacity="0.9"></path>
+            <path d="M44 0 V104" stroke-width="2.5" stroke-opacity="0.7"></path>
+          </g>
+          <g fill="none" stroke="#E5B98A" stroke-linecap="round" opacity="0.32">
+            <path d="M0 20 H104" stroke-width="2.5" stroke-opacity="0.7"></path>
+            <path d="M0 26 H104" stroke-width="3" stroke-opacity="0.9"></path>
+            <path d="M0 32 H104" stroke-width="2" stroke-opacity="0.6"></path>
+            <path d="M0 38 H104" stroke-width="3" stroke-opacity="0.9"></path>
+            <path d="M0 44 H104" stroke-width="2.5" stroke-opacity="0.7"></path>
+          </g>
+        </pattern>
+        <filter id="pencilRough" x="0" y="0" width="1" height="1">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="warp"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="wobbly"></feDisplacementMap>
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="grain"></feTurbulence>
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -0.5" result="grainMask"></feColorMatrix>
+          <feComposite in="wobbly" in2="grainMask" operator="in"></feComposite>
+        </filter>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#pencilCheck)" filter="url(#pencilRough)"></rect>
+    </svg>
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="logo-link">
+          <svg width="32" height="32" viewBox="0 0 34 34" role="img" aria-label="家のマーク">
+            <path d="M5 17 L17 6 L29 17" fill="none" stroke="#C85A17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M9 16 V28 H25 V16" fill="#F4A261" stroke="#C85A17" stroke-width="2.5" stroke-linejoin="round"></path>
+            <rect x="14.5" y="20" width="5" height="8" rx="2.5" fill="#1E3A5F"></rect>
+          </svg>
+          <span class="logo-text">アロハ民泊運営</span>
+        </a>
+
+        <!-- ハンバーガーボタン（追加） -->
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="メニューを開く">
+          <span class="hamburger-lines" aria-hidden="true"></span>
+        </button>
+
+        <!-- id="mainNav" を追加 -->
+        <nav id="mainNav" class="main-nav">
+          <a class="nav-link" href="#services">サービス内容</a>
+          <a class="nav-link" href="#reasons">選ばれる理由</a>
+          <a class="nav-link" href="#flow">ご利用の流れ</a>
+          <a class="nav-link" href="#plans">料金</a>
+          <a class="nav-link" href="#faq">よくある質問</a>
+          <a class="btn-main btn-nav" href="#contact">お問い合わせ</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ヒーロー -->
+    <section id="top" class="hero-section">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <span class="badge-pill">民泊運営代行サービス</span>
+          <h1 class="hero-title">
+            民泊の運営、<br>
+            <span class="underline-wrap">まるごと
+              <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" class="wavy-underline">
+                <path d="M3 8 C 30 1, 55 14, 85 7 S 140 2, 197 8" fill="none" stroke="#E07A3F" stroke-width="4.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+              </svg>
+            </span>お任せください。
+          </h1>
+          <p class="hero-lead">届出の準備からゲスト対応、清掃の手配、売上のご報告まで。空き家や空き部屋を民泊として活用したいオーナー様の、運営のお手間を減らします。</p>
+          <div class="hero-actions">
+            <a class="btn-main btn-hero" href="#contact">運営について相談する</a>
+            <a class="btn-sub btn-hero" href="#services">サービス内容を見る</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="illustration-frame">
+            <div class="illustration-card">
+              <!-- ▼ 任意の画像を使う場合は、以下の src を書き換えてください ▼ -->
+              <img src="hero.jpg" alt="民泊物件のイメージ" class="hero-img">
+
+              <!-- ▼ 画像を用意するまで仮イラストを使いたい場合は、上の <img> を消して下の <svg> のコメントを外してください ▼ -->
+              
+              <svg viewBox="0 0 520 460" role="img" aria-label="青空の下の家と、運営を引き受けるメッセージのイラスト" class="hero-svg">
+                <rect width="520" height="460" fill="#E3EDF7"></rect>
+                <circle cx="408" cy="100" r="62" fill="#F4A261" opacity="0.22"></circle>
+                <circle cx="408" cy="100" r="44" fill="#F4A261"></circle>
+                <ellipse cx="300" cy="152" rx="42" ry="14" fill="#FFFFFF" opacity="0.9"></ellipse>
+                <path d="M0 360 Q130 330 260 350 T520 340 V460 H0 Z" fill="#EAE2D3"></path>
+                <path d="M232 366 L212 430 H308 L288 366 Z" fill="#F7F3EA"></path>
+                <rect x="320" y="168" width="24" height="48" fill="#C85A17"></rect>
+                <rect x="150" y="238" width="220" height="130" fill="#FFFFFF"></rect>
+                <path d="M124 248 L260 148 L396 248 Z" fill="#D96B27"></path>
+                <circle cx="260" cy="212" r="15" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="3.5"></circle>
+                <path d="M236 368 V322 a24 24 0 0 1 48 0 V368 Z" fill="#1E3A5F"></path>
+                <circle cx="276" cy="342" r="3" fill="#F4A261"></circle>
+                <rect x="176" y="276" width="40" height="40" rx="6" fill="#E3EDF7" stroke="#1E3A5F" stroke-width="3.5"></rect>
+                <path d="M196 276 V316 M176 296 H216" stroke="#1E3A5F" stroke-width="2.5"></path>
+                <rect x="304" y="276" width="40" height="40" rx="6" fill="#E3EDF7" stroke="#1E3A5F" stroke-width="3.5"></rect>
+                <path d="M324 276 V316 M304 296 H344" stroke="#1E3A5F" stroke-width="2.5"></path>
+                <circle cx="120" cy="364" r="24" fill="#2A4D7A"></circle>
+                <circle cx="148" cy="372" r="18" fill="#3B669B"></circle>
+                <circle cx="404" cy="366" r="22" fill="#3B669B"></circle>
+                <circle cx="430" cy="374" r="16" fill="#2A4D7A"></circle>
+                <rect x="36" y="64" width="132" height="64" rx="18" fill="#FFFFFF"></rect>
+                <path d="M60 128 L70 148 L84 128 Z" fill="#FFFFFF"></path>
+                <path d="M58 96 L70 108 L90 82" fill="none" stroke="#C85A17" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <rect x="102" y="82" width="46" height="7" rx="3.5" fill="#D6E4F0"></rect>
+                <rect x="102" y="98" width="32" height="7" rx="3.5" fill="#D6E4F0"></rect>
+              </svg>
+              
+            </div>
+            <div class="sticker-badge">届出から<br>清掃まで</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 実績・特徴カード -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p class="stat-label">対応エリア</p>
+          <p class="stat-value">[エリア名]</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">運営している物件</p>
+          <p class="stat-value">[◯]件</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">ゲスト対応</p>
+          <p class="stat-value">[対応時間]</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">初回のご相談</p>
+          <p class="stat-value">[無料]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- お悩み -->
+    <section class="section-block bg-cream">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-en">Worries</p>
+          <h2 class="section-title">こんなお悩みはありませんか</h2>
+          <svg width="84" height="12" viewBox="0 0 84 12" aria-hidden="true">
+            <path d="M3 7 C 11 1, 17 1, 24 6 S 38 11, 45 6 S 59 1, 66 6 S 77 10, 81 5" fill="none" stroke="#E07A3F" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+          <p class="section-desc">ひとつでも当てはまれば、お気軽にご相談ください。</p>
+        </div>
+
+        <div class="worries-grid">
+          <div class="worry-card">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"></path>
+            </svg>
+            <p>届出や書類の手続きが、むずかしそう</p>
+          </div>
+          <div class="worry-card">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C85A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"></path>
+            </svg>
+            <p>ゲストからの問い合わせに、すぐ返せない</p>
+          </div>
+          <div class="worry-card">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"></path>
+            </svg>
+            <p>清掃やリネンの手配が大変</p>
+          </div>
+          <div class="worry-card">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C85A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"></path>
+            </svg>
+            <p>宿泊料金の決め方が分からない</p>
+          </div>
+          <div class="worry-card">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"></path>
+            </svg>
+            <p>遠方に住んでいて、物件に通えない</p>
+          </div>
+          <div class="worry-card">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C85A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"></path>
+            </svg>
+            <p>近所からの苦情が心配</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- サービス内容 -->
+    <section id="services" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-en">Services</p>
+          <h2 class="section-title">お任せいただけること</h2>
+          <svg width="84" height="12" viewBox="0 0 84 12" aria-hidden="true">
+            <path d="M3 7 C 11 1, 17 1, 24 6 S 38 11, 45 6 S 59 1, 66 6 S 77 10, 81 5" fill="none" stroke="#E07A3F" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+          <p class="section-desc">立ち上げから毎日の運営まで、必要な部分だけでもご利用いただけます。</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="feature-card">
+            <div class="icon-box icon-navy">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 3h7l5 5v13H7z"></path>
+                <path d="M14 3v5h5"></path>
+                <path d="M10 15l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>届出・書類のサポート</h3>
+            <p>民泊をはじめるために必要な届出の情報を整理し、書類の準備をお手伝いします。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-box icon-orange">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C85A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 8h3l2-3h6l2 3h3v11H4z"></path>
+                <circle cx="12" cy="13" r="3.5"></circle>
+              </svg>
+            </div>
+            <h3>掲載ページの作成・集客</h3>
+            <p>写真撮影の手配、紹介文づくり、予約サイトへの掲載まで、選ばれるページに仕上げます。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-box icon-navy">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="5" width="16" height="15" rx="2"></rect>
+                <path d="M4 10h16M9 3v4M15 3v4"></path>
+              </svg>
+            </div>
+            <h3>料金設定・予約管理</h3>
+            <p>季節や曜日に合わせて料金を調整し、予約カレンダーをいつも最新に保ちます。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-box icon-orange">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C85A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.4A8 8 0 1 1 21 12z"></path>
+                <path d="M9 11h6M9 14h4"></path>
+              </svg>
+            </div>
+            <h3>ゲスト対応</h3>
+            <p>問い合わせの返信、チェックインのご案内、滞在中のお困りごとへの対応をします。[対応言語]</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-box icon-navy">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path>
+                <path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path>
+              </svg>
+            </div>
+            <h3>清掃・リネンの手配</h3>
+            <p>清掃スタッフの手配、備品の補充、シーツやタオルの交換まで、チェックアウトのたびに整えます。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-box icon-orange">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C85A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20V4"></path>
+                <path d="M4 20h16"></path>
+                <path d="M8 16v-4M12 16V8M16 16v-6"></path>
+              </svg>
+            </div>
+            <h3>売上の月次報告</h3>
+            <p>毎月、売上・稼働日数・経費をまとめて、わかりやすいレポートでお届けします。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 選ばれる理由 -->
+    <section id="reasons" class="section-block bg-slate">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-en">Our promise</p>
+          <h2 class="section-title">安心してお任せいただくために</h2>
+          <svg width="84" height="12" viewBox="0 0 84 12" aria-hidden="true">
+            <path d="M3 7 C 11 1, 17 1, 24 6 S 38 11, 45 6 S 59 1, 66 6 S 77 10, 81 5" fill="none" stroke="#E07A3F" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <div class="cards-grid reasons-grid">
+          <div class="feature-card">
+            <div class="icon-box icon-navy">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.4A8 8 0 1 1 21 12z"></path>
+                <path d="M9 11h6M9 14h4"></path>
+              </svg>
+            </div>
+            <h3>連絡窓口はひとつ</h3>
+            <p>オーナー様のご連絡先は担当者ひとりに。状況は、こちらから先にお知らせします。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-box icon-orange">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C85A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path>
+              </svg>
+            </div>
+            <h3>ご近所への配慮</h3>
+            <p>騒音やゴミ出しのルールをゲストへ事前にご案内し、近隣からのご連絡にもすぐ対応します。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-box icon-navy">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20V4"></path>
+                <path d="M4 20h16"></path>
+                <path d="M8 16v-4M12 16V8M16 16v-6"></path>
+              </svg>
+            </div>
+            <h3>数字が見える</h3>
+            <p>売上と経費の内訳を毎月お送りします。何にいくらかかったかを、いつでも確認できます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ご利用の流れ（フローチャート風） -->
+    <section id="flow" class="section-block bg-cream">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-en">Flow</p>
+          <h2 class="section-title">ご相談から運営開始まで</h2>
+          <svg width="84" height="12" viewBox="0 0 84 12" aria-hidden="true">
+            <path d="M3 7 C 11 1, 17 1, 24 6 S 38 11, 45 6 S 59 1, 66 6 S 77 10, 81 5" fill="none" stroke="#E07A3F" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <div class="flowchart">
+          <!-- STEP 1 -->
+          <div class="flow-card">
+            <div class="flow-card-head">
+              <span class="step-badge">STEP 01</span>
+              <span class="step-num">1</span>
+            </div>
+            <h3>ご相談・ヒアリング</h3>
+            <p>物件の場所やタイプ、いまの状況、ご希望をうかがいます。</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8C7E6A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="flow-card">
+            <div class="flow-card-head">
+              <span class="step-badge">STEP 02</span>
+              <span class="step-num">2</span>
+            </div>
+            <h3>お見積り・ご提案</h3>
+            <p>物件に合った運営プランと、見込まれる収支をご提案します。</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8C7E6A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="flow-card">
+            <div class="flow-card-head">
+              <span class="step-badge">STEP 03</span>
+              <span class="step-num">3</span>
+            </div>
+            <h3>届出・受け入れ準備</h3>
+            <p>届出の準備、写真撮影、備品の用意、掲載ページの作成を進めます。</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8C7E6A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="flow-card flow-card-goal">
+            <div class="flow-card-head">
+              <span class="step-badge badge-goal">GOAL / STEP 04</span>
+              <span class="step-num num-goal">4</span>
+            </div>
+            <h3>運営スタート</h3>
+            <p>予約の受付を開始。以後は毎月のレポートで状況をお知らせします。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 料金 -->
+    <section id="plans" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-en">Plans</p>
+          <h2 class="section-title">料金プラン</h2>
+          <svg width="84" height="12" viewBox="0 0 84 12" aria-hidden="true">
+            <path d="M3 7 C 11 1, 17 1, 24 6 S 38 11, 45 6 S 59 1, 66 6 S 77 10, 81 5" fill="none" stroke="#E07A3F" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+          <p class="section-desc">料金は物件の広さや立地によって異なります。まずはご相談ください。</p>
+        </div>
+
+        <div class="plans-grid">
+          <div class="plan-card plan-featured">
+            <div class="plan-head">
+              <span class="plan-tag tag-orange">基本プラン</span>
+              <h3>運営おまかせプラン</h3>
+            </div>
+            <div class="plan-price-wrap">
+              <p class="price-label">運営手数料</p>
+              <p class="price-value">売上の[◯]<span>%</span></p>
+            </div>
+            <div class="divider"></div>
+            <ul class="plan-list">
+              <li>ゲスト対応・問い合わせ</li>
+              <li>清掃・リネンの手配</li>
+              <li>予約・料金の管理</li>
+              <li>月次の売上レポート</li>
+            </ul>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-head">
+              <span class="plan-tag tag-navy">清掃は自分で</span>
+              <h3>ゲスト対応プラン</h3>
+            </div>
+            <div class="plan-price-wrap">
+              <p class="price-label">運営手数料</p>
+              <p class="price-value">売上の[◯]<span>%</span></p>
+            </div>
+            <div class="divider"></div>
+            <ul class="plan-list">
+              <li>ゲスト対応・問い合わせ</li>
+              <li>予約・料金の管理</li>
+              <li>月次の売上レポート</li>
+            </ul>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-head">
+              <span class="plan-tag tag-navy">はじめる方へ</span>
+              <h3>立ち上げサポート</h3>
+            </div>
+            <div class="plan-price-wrap">
+              <p class="price-label">初期費用</p>
+              <p class="price-value">¥[金額]<span>〜</span></p>
+            </div>
+            <div class="divider"></div>
+            <ul class="plan-list">
+              <li>届出書類の準備サポート</li>
+              <li>写真撮影の手配</li>
+              <li>掲載ページの作成</li>
+              <li>備品・家具のご相談</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 対応エリアと物件 -->
+    <section class="section-block bg-cream">
+      <div class="area-inner">
+        <div class="area-text">
+          <p class="section-en">Area</p>
+          <h2 class="section-title">対応エリアと物件</h2>
+          <svg width="84" height="12" viewBox="0 0 84 12" aria-hidden="true">
+            <path d="M3 7 C 11 1, 17 1, 24 6 S 38 11, 45 6 S 59 1, 66 6 S 77 10, 81 5" fill="none" stroke="#E07A3F" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+          <p class="area-desc">[エリア名]を中心に対応しています。エリア外の物件も、まずはご相談ください。</p>
+        </div>
+        <div class="property-tags">
+          <span class="property-pill">一戸建て</span>
+          <span class="property-pill">マンション・アパートの一室</span>
+          <span class="property-pill">空き家・古民家</span>
+          <span class="property-pill">セカンドハウス</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- よくある質問 -->
+    <section id="faq" class="section-block">
+      <div class="container-narrow">
+        <div class="section-header">
+          <p class="section-en">FAQ</p>
+          <h2 class="section-title">よくあるご質問</h2>
+          <svg width="84" height="12" viewBox="0 0 84 12" aria-hidden="true">
+            <path d="M3 7 C 11 1, 17 1, 24 6 S 38 11, 45 6 S 59 1, 66 6 S 77 10, 81 5" fill="none" stroke="#E07A3F" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <span class="faq-q">Q</span>
+            <div class="faq-body">
+              <h3>届出がまだでも相談できますか。</h3>
+              <p>[届出前のご相談への対応を記入]</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <span class="faq-q">Q</span>
+            <div class="faq-body">
+              <h3>費用はいつから発生しますか。</h3>
+              <p>[初期費用と運営手数料の発生時期を記入]</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <span class="faq-q">Q</span>
+            <div class="faq-body">
+              <h3>自分で使う日は予約を止められますか。</h3>
+              <p>[オーナー利用日の設定方法を記入]</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <span class="faq-q">Q</span>
+            <div class="faq-body">
+              <h3>契約期間と解約について教えてください。</h3>
+              <p>[契約期間・解約の条件を記入]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section id="contact" class="contact-section">
+      <div class="contact-inner">
+        <div class="contact-info">
+          <p class="section-en contact-en">Contact</p>
+          <h2 class="section-title">運営のご相談・お見積り</h2>
+          <p class="contact-desc">物件のエリアとタイプ、いまの状況を添えてご連絡ください。通常、[1営業日]以内にお返事します。</p>
+
+          <div class="contact-direct">
+            <div class="contact-row">
+              <p class="contact-label">メールでのご連絡</p>
+              <p class="contact-value break-all">[メールアドレス]</p>
+            </div>
+            <div class="contact-row">
+              <p class="contact-label">お電話でのご連絡</p>
+              <p class="contact-value">[電話番号]</p>
+            </div>
+            <div class="contact-row">
+              <p class="contact-label">受付時間</p>
+              <p class="contact-value">[受付時間を記入]</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="ownerName" class="form-label">お名前 <span class="req-badge">必須</span></label>
+              <input type="text" id="ownerName" name="ownerName" class="form-input" placeholder="例：山田 太郎" required>
+              <p class="error-msg" id="error-ownerName"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="ownerEmail" class="form-label">メールアドレス <span class="req-badge">必須</span></label>
+              <input type="email" id="ownerEmail" name="ownerEmail" class="form-input" placeholder="例：info@example.com" required>
+              <p class="error-msg" id="error-ownerEmail"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="ownerPhone" class="form-label">電話番号 <span class="opt-badge">任意</span></label>
+              <input type="tel" id="ownerPhone" name="ownerPhone" class="form-input" placeholder="例：090-1234-5678">
+            </div>
+
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="propertyArea" class="form-label">物件のエリア <span class="req-badge">必須</span></label>
+                <input type="text" id="propertyArea" name="propertyArea" class="form-input" placeholder="例：〇〇市〇〇町" required>
+                <p class="error-msg" id="error-propertyArea"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="propertyType" class="form-label">物件のタイプ <span class="req-badge">必須</span></label>
+                <select id="propertyType" name="propertyType" class="form-select" required>
+                  <option value="">選択してください</option>
+                  <option value="一戸建て">一戸建て</option>
+                  <option value="マンション・アパートの一室">マンション・アパートの一室</option>
+                  <option value="空き家・古民家">空き家・古民家</option>
+                  <option value="セカンドハウス">セカンドハウス</option>
+                  <option value="その他・検討中">その他・検討中</option>
+                </select>
+                <p class="error-msg" id="error-propertyType"></p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="planChoice" class="form-label">ご希望のプラン <span class="opt-badge">任意</span></label>
+              <select id="planChoice" name="planChoice" class="form-select">
+                <option value="未定・まずは相談したい">未定・まずは相談したい</option>
+                <option value="運営おまかせプラン">運営おまかせプラン</option>
+                <option value="ゲスト対応プラン">ゲスト対応プラン</option>
+                <option value="立ち上げサポート">立ち上げサポート</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">ご相談内容・いまの状況 <span class="req-badge">必須</span></label>
+              <textarea id="message" name="message" rows="4" class="form-textarea" placeholder="届出の有無や、開始希望時期などをお気軽にご記入ください。" required></textarea>
+              <p class="error-msg" id="error-message"></p>
+            </div>
+
+            <button type="submit" class="btn-main btn-submit">この内容で送信する</button>
+     <!-- 注意書き（追加） -->
+            <p class="form-note">
+              ※本フォームの送信処理にはGoogleフォームを利用しています。ご入力いただいた個人情報は、お問い合わせへの対応およびご連絡のみに利用いたします。
+            </p>     </form>
+
+          <!-- 送信完了時のメッセージ -->
+          <div id="formSuccess" class="form-success" hidden>
+            <div class="success-icon">✓</div>
+            <h3>お問い合わせありがとうございます！</h3>
+            <p>内容を受け付けました。担当者より通常[1営業日]以内にご連絡いたします。</p>
+            <button type="button" id="resetFormBtn" class="btn-sub btn-reset">別のお問い合わせを送る</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>運営会社 [会社名] 住宅宿泊管理業者 登録番号: [登録番号]</p>
+        <p>© アロハ民泊運営</p>
+      </div>
+    </footer>
+	<!-- ページトップに戻るボタン -->
+    <a href="#top" id="backToTop" class="back-to-top" aria-label="ページの先頭へ戻る">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 15l-6-6-6 6"></path>
+      </svg>
+    </a>
+
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
